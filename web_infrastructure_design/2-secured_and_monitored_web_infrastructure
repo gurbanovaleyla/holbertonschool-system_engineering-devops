@@ -1,0 +1,17 @@
+https://imgur.com/a/heCbdsx
+
+A user opens a browser and requests www.foobar.com. DNS resolves the domain to the HAProxy load balancer.
+
+The connection from the user to HAProxy uses HTTPS. An SSL/TLS certificate for www.foobar.com is installed on the load balancer so that traffic is encrypted.
+
+Each of the three servers is protected by a firewall. Firewalls control network traffic and allow only authorized connections.
+
+HAProxy distributes requests between the two backend servers. Each backend contains Nginx, an application server, application files, and MySQL.
+
+The databases use a Primary-Replica architecture. The Primary accepts writes and replicates its changes to the Replica, while the Replica can mainly be used for reads.
+
+Each server also runs a monitoring client. The monitoring client collects metrics and logs and sends them to a centralized monitoring service such as Sumo Logic.
+
+To monitor Nginx QPS, I can collect the Nginx request counter using status metrics or access logs and calculate how many requests are handled per second.
+
+This infrastructure still has some issues. Because SSL terminates at HAProxy, traffic between the load balancer and backend servers may be unencrypted. The MySQL Primary is the only database accepting writes, so it remains a single point of failure for writes. Finally, placing Nginx, the application server, and MySQL on the same servers causes resource competition and prevents those layers from scaling independently.
