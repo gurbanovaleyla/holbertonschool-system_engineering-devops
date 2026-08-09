@@ -1,0 +1,15 @@
+https://imgur.com/a/evh4f9r
+
+A user opens a browser and requests www.foobar.com. DNS resolves the domain to the entry point of the HAProxy cluster.
+
+We now have two HAProxy load balancers configured as a high-availability cluster. One can handle traffic while the other is available to take over if the first load balancer fails. This removes the single load balancer as a single point of failure.
+
+The infrastructure is also divided into separate layers.
+
+Nginx runs on a dedicated web server. Its role is to receive web requests, serve static content, and forward dynamic requests.
+
+The application server runs on its own server with the application files. It executes the application's business logic and generates dynamic responses.
+
+MySQL runs on a dedicated database server and stores persistent application data.
+
+We separate these components to isolate workloads and allow the web, application, and database layers to be scaled and maintained independently.
