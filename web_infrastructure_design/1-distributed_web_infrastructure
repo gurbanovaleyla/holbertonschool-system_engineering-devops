@@ -1,0 +1,17 @@
+https://imgur.com/a/QsyTa5x
+
+A user opens a browser and requests www.foobar.com. DNS resolves the domain to the HAProxy load balancer.
+
+HAProxy distributes incoming requests between two backend servers using the Round Robin algorithm. Round Robin sends requests sequentially between the available servers.
+
+Both backend servers contain Nginx, an application server, application files, and MySQL.
+
+The two backend servers operate in an Active-Active configuration because both servers actively process traffic. In an Active-Passive configuration, one server would process traffic while another remained on standby.
+
+Nginx receives the web request and forwards dynamic requests to the application server. The application server executes the application code.
+
+The databases use a Primary-Replica architecture. Write operations go to the MySQL Primary. The Primary replicates its changes to the Replica. The Replica can be used mainly for read operations.
+
+This infrastructure still has some problems. HAProxy is a Single Point of Failure because there is only one load balancer. The MySQL Primary is also a Single Point of Failure for writes if there is no database failover.
+
+There are also security problems because there is no firewall and no HTTPS. Finally, there is no monitoring system to detect failures or performance problems.
